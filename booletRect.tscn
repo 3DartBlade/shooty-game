@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://lmm80aqyrwoy"]
+
+[ext_resource type="Texture2D" uid="uid://c8wkd14h8o1li" path="res://Boolet.png" id="1_rfruw"]
+
+[node name="boolet" type="TextureRect" unique_id=978925535]
+custom_minimum_size = Vector2(30.6, 50.4)
+texture = ExtResource("1_rfruw")
+expand_mode = 3

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://babg2lqmc42is"]
+
+[ext_resource type="Script" uid="uid://bbunu1xoui6sk" path="res://meowPlayer.gd" id="1_8v8fm"]
+[ext_resource type="AudioStream" uid="uid://27vc4fydwuw5" path="res://Meow.wav" id="1_ntrnp"]
+
+[node name="meow" type="Node3D" unique_id=1774916785]
+script = ExtResource("1_8v8fm")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1155277456]
+stream = ExtResource("1_ntrnp")
+attenuation_model = 1
+volume_db = 10.0
+unit_size = 20.0
+doppler_tracking = 1

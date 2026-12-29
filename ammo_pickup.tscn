@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dlu2e6c8gxt0h"]
+
+[ext_resource type="Script" uid="uid://dwykxj0yenvw2" path="res://ammo_pickup.gd" id="1_hkks5"]
+[ext_resource type="Texture2D" uid="uid://c8wkd14h8o1li" path="res://Boolet.png" id="2_nxu3p"]
+[ext_resource type="Texture2D" uid="uid://duu4nryr7idps" path="res://textures/kenney_particle_pack/circle_05.png" id="3_nxu3p"]
+[ext_resource type="Animation" uid="uid://ckboobjaukdya" path="res://rotate.res" id="4_mc3hl"]
+[ext_resource type="AnimationLibrary" uid="uid://bpx6qj771kw1a" path="res://animations.res" id="5_ji0ii"]
+
+[sub_resource type="Curve" id="Curve_mc3hl"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ji0ii"]
+curve = SubResource("Curve_mc3hl")
+
+[sub_resource type="Curve" id="Curve_ji0ii"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_crm7k"]
+curve = SubResource("Curve_ji0ii")
+
+[sub_resource type="Curve" id="Curve_crm7k"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ff4y5"]
+curve = SubResource("Curve_crm7k")
+
+[sub_resource type="Curve" id="Curve_5swmf"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ly8xc"]
+curve = SubResource("Curve_5swmf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hkks5"]
+emission_shape_offset = Vector3(0, 0, -2)
+orbit_velocity_curve = SubResource("CurveTexture_crm7k")
+gravity = Vector3(0, 0, 0)
+tangential_accel_curve = SubResource("CurveTexture_ly8xc")
+scale_curve = SubResource("CurveTexture_ff4y5")
+color = Color(1, 0.6363243, 0, 1)
+hue_variation_min = 0.99999994
+hue_variation_max = 0.99999994
+hue_variation_curve = SubResource("CurveTexture_ji0ii")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm36"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_nxu3p")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_nxu3p"]
+material = SubResource("StandardMaterial3D_0xm36")
+
+[sub_resource type="Animation" id="Animation_ff4y5"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pivot:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1.5707964, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pivot:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ly8xc"]
+_data = {
+&"RESET": SubResource("Animation_ff4y5"),
+&"rotate": ExtResource("4_mc3hl")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_11l1n"]
+radius = 2.0
+
+[node name="ammoPickup" type="Node3D" unique_id=2032722032]
+script = ExtResource("1_hkks5")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1607472952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+pixel_size = 0.005
+billboard = 1
+texture_filter = 2
+texture = ExtResource("2_nxu3p")
+
+[node name="pivot" type="Node3D" parent="." unique_id=452277771]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="pivot" unique_id=754031352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+amount = 64
+lifetime = 2.0
+trail_lifetime = 16.0
+process_material = SubResource("ParticleProcessMaterial_hkks5")
+draw_pass_1 = SubResource("QuadMesh_nxu3p")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="pivot" unique_id=983253641]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 0)
+amount = 64
+lifetime = 2.0
+trail_lifetime = 16.0
+process_material = SubResource("ParticleProcessMaterial_hkks5")
+draw_pass_1 = SubResource("QuadMesh_nxu3p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=803149782]
+libraries/ = SubResource("AnimationLibrary_ly8xc")
+libraries/animations = ExtResource("5_ji0ii")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1066323039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1337667405]
+shape = SubResource("SphereShape3D_11l1n")

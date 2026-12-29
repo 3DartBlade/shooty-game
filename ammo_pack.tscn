@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://d187eggvpgeai"]
+
+[ext_resource type="Texture2D" uid="uid://c8wkd14h8o1li" path="res://Boolet.png" id="1_8g6gg"]
+[ext_resource type="Script" uid="uid://dwykxj0yenvw2" path="res://ammo_pickup.gd" id="1_nb6l8"]
+[ext_resource type="Texture2D" uid="uid://duu4nryr7idps" path="res://textures/kenney_particle_pack/circle_05.png" id="2_nb6l8"]
+[ext_resource type="AnimationLibrary" uid="uid://bpx6qj771kw1a" path="res://animations.res" id="3_tmh3s"]
+
+[sub_resource type="Curve" id="Curve_pdu3s"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_romei"]
+curve = SubResource("Curve_pdu3s")
+
+[sub_resource type="Curve" id="Curve_jbv1f"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_wey3a"]
+curve = SubResource("Curve_jbv1f")
+
+[sub_resource type="Curve" id="Curve_hsmin"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y448p"]
+curve = SubResource("Curve_hsmin")
+
+[sub_resource type="Curve" id="Curve_jax7h"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ly8xc"]
+curve = SubResource("Curve_jax7h")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8xg01"]
+emission_shape_offset = Vector3(0, 0, -2)
+orbit_velocity_curve = SubResource("CurveTexture_wey3a")
+gravity = Vector3(0, 0, 0)
+tangential_accel_curve = SubResource("CurveTexture_ly8xc")
+scale_curve = SubResource("CurveTexture_y448p")
+color = Color(1, 0.6363243, 0, 1)
+hue_variation_min = 0.99999994
+hue_variation_max = 0.99999994
+hue_variation_curve = SubResource("CurveTexture_romei")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ji0ii"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_nb6l8")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_j7y4c"]
+material = SubResource("StandardMaterial3D_ji0ii")
+
+[sub_resource type="Animation" id="Animation_nb6l8"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot:rotation:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tmh3s"]
+_data = {
+&"RESET": SubResource("Animation_nb6l8")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nb6l8"]
+radius = 2.0
+
+[node name="ammo_pack" type="Node3D" unique_id=814604578]
+script = ExtResource("1_nb6l8")
+amount = 3
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1456033918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.112, 1, 0.044)
+pixel_size = 0.005
+billboard = 1
+texture_filter = 2
+texture = ExtResource("1_8g6gg")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Sprite3D" unique_id=2132315081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33567858, 0, -0.2792797)
+pixel_size = 0.005
+billboard = 1
+texture_filter = 2
+texture = ExtResource("1_8g6gg")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Sprite3D/Sprite3D2" unique_id=1439362984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18385029, 0.18022895, 0.1405282)
+pixel_size = 0.005
+billboard = 1
+texture_filter = 2
+texture = ExtResource("1_8g6gg")
+
+[node name="pivot" type="Node3D" parent="." unique_id=1026261761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="pivot" unique_id=1456355456]
+amount = 64
+lifetime = 2.0
+trail_lifetime = 16.0
+process_material = SubResource("ParticleProcessMaterial_8xg01")
+draw_pass_1 = SubResource("QuadMesh_j7y4c")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="pivot" unique_id=1555479880]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+amount = 64
+lifetime = 2.0
+trail_lifetime = 16.0
+process_material = SubResource("ParticleProcessMaterial_8xg01")
+draw_pass_1 = SubResource("QuadMesh_j7y4c")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1512436030]
+libraries/ = SubResource("AnimationLibrary_tmh3s")
+libraries/animations = ExtResource("3_tmh3s")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1208939093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=29224740]
+shape = SubResource("SphereShape3D_nb6l8")
