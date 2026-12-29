@@ -344,7 +344,7 @@ func recieve_damage(damage:= 1) -> void:
 	health -= damage
 	if health <= 0 and Time.get_ticks_msec() - spawnStamp > spawnProtection:
 		print(multiplayer.get_unique_id(), ": ", rpc(&"confirm_kill"))
-		setBoolets(12)
+		setBoolets(4)
 		deaths += 1
 		$Label.text = "[img=100]res://KDE.png[/img] " + str(kills) + "/" + str(deaths)
 		health = 1
