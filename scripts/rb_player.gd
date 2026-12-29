@@ -288,13 +288,15 @@ func _physics_process(delta: float) -> void:
 		target_direction *= 2.0
 	if isGrounded:
 		if target_direction:
-			linear_velocity.x = move_toward(linear_velocity.x, target_direction.x * SPEED, acceleration)
-			linear_velocity.z = move_toward(linear_velocity.z, target_direction.z * SPEED, acceleration)
+			if Input.is_action_pressed("break"):
+				linear_velocity.x = move_toward(linear_velocity.x, (target_direction.normalized() * linear_velocity.length()).x, breakDeceleration)
+				linear_velocity.z = move_toward(linear_velocity.z, (target_direction.normalized() * linear_velocity.length()).z, breakDeceleration)
+			linear_velocity.x = move_toward(linear_velocity.x, (target_direction.x * SPEED), acceleration)
+			linear_velocity.z = move_toward(linear_velocity.z, (target_direction.z * SPEED), acceleration)
 		else:
 			var target_deceleration: float = breakDeceleration if Input.is_action_pressed("break") else deceleration
 			var blendValue: float = 1.0 if Input.is_action_pressed("break") else clampf((Time.get_ticks_msec() - groundedStamp) / 1000, 0, 1)
 			var new_target: Vector3 = Vector3(move_toward(linear_velocity.x, 0, target_deceleration), 0, move_toward(linear_velocity.z, 0, target_deceleration))
-			# Make brake do a frozone by doting w move dir or smth idk im not a pogrammer
 			linear_velocity.x = lerp(linear_velocity.x, new_target.x, blendValue)
 			linear_velocity.z = lerp(linear_velocity.z, new_target.z, blendValue)
 	else:
