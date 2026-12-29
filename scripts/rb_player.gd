@@ -116,7 +116,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("spawnFake") and timeSlowCooldown >= 50:
 		var newFake: Node3D = preload("res://evil_ammo_pickup.tscn").instantiate()
 		rpc("spawnFake", position)
-		timeSlowCooldown -= 50
+		timeSlowCooldown -= 20
 		
 	if Input.is_action_just_pressed("meow"):
 		print($Area3D.get_overlapping_areas())
@@ -128,6 +128,7 @@ func _process(_delta: float) -> void:
 				area.get_parent_node_3d().rpc("MoveTo", Vector3(randf_range(-240, 240), 0, randf_range(-240, 240)))
 			else:
 				recieve_damage(1)
+				addBoolets(2)
 				area.get_parent_node_3d().rpc("RemoveYourself")
 	if Input.is_action_just_pressed("airplaneMode"):
 		isInAirplaneMode = !isInAirplaneMode
@@ -220,8 +221,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		play_shoot_effects.rpc()
 		gunshot_sound.play()
 		if raycast.is_colliding() && str(raycast.get_collider()).contains("RigidBody3D") :
-			
 			var hit_player: Object = raycast.get_collider()
+			timeSlowCooldown += 20
 			if hit_player.name != str(multiplayer.get_unique_id()):
 				hit_player.recieve_damage.rpc_id(hit_player.get_multiplayer_authority())
 			
@@ -293,6 +294,7 @@ func _physics_process(delta: float) -> void:
 			var target_deceleration: float = breakDeceleration if Input.is_action_pressed("break") else deceleration
 			var blendValue: float = 1.0 if Input.is_action_pressed("break") else clampf((Time.get_ticks_msec() - groundedStamp) / 1000, 0, 1)
 			var new_target: Vector3 = Vector3(move_toward(linear_velocity.x, 0, target_deceleration), 0, move_toward(linear_velocity.z, 0, target_deceleration))
+			# Make brake do a frozone by doting w move dir
 			linear_velocity.x = lerp(linear_velocity.x, new_target.x, blendValue)
 			linear_velocity.z = lerp(linear_velocity.z, new_target.z, blendValue)
 	else:
