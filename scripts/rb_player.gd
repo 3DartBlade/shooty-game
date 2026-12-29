@@ -46,7 +46,7 @@ const SPEED_LOW = 2.0
 const SPEED_HIGH = 10.0
 var SPEED: float = SPEED_LOW
 const JUMP_VELOCITY = 4.5
-var boolets: int = 12
+var boolets: int = 4
 
 #var last_pos: Vector3 = Vector3.ZERO
 

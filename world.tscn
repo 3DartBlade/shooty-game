@@ -413,30 +413,6 @@ layout_mode = 2
 [node name="4" parent="Menu/boolets/VFlowContainer" unique_id=1035133699 instance=ExtResource("14_26xuy")]
 layout_mode = 2
 
-[node name="5" parent="Menu/boolets/VFlowContainer" unique_id=72258726 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
-[node name="6" parent="Menu/boolets/VFlowContainer" unique_id=358009034 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
-[node name="7" parent="Menu/boolets/VFlowContainer" unique_id=1576897644 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
-[node name="8" parent="Menu/boolets/VFlowContainer" unique_id=660761161 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
-[node name="9" parent="Menu/boolets/VFlowContainer" unique_id=2127782038 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
-[node name="10" parent="Menu/boolets/VFlowContainer" unique_id=316895874 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
-[node name="11" parent="Menu/boolets/VFlowContainer" unique_id=2100723692 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
-[node name="12" parent="Menu/boolets/VFlowContainer" unique_id=1028138683 instance=ExtResource("14_26xuy")]
-layout_mode = 2
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1670694860]
 _spawnable_scenes = PackedStringArray("uid://d1c4mk1fmi1us")
 spawn_path = NodePath("..")
